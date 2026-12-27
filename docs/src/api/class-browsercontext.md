@@ -163,6 +163,25 @@ await page.EvaluateAsync("console.log('hello', 5, { foo: 'bar' })");
 ```
 
 
+To receive console diagnostics without argument handles, pass `{ omitArgs: true }` when adding a listener:
+
+```js
+context.on('console', message => {
+  console.log(message.type(), message.text(), message.location());
+}, { omitArgs: true });
+```
+
+### option: BrowserContext.console.omitArgs
+* since: v1.67
+- `omitArgs` <[boolean]>
+
+When `true`, this listener receives [ConsoleMessage] objects whose [`method: ConsoleMessage.args`] is
+empty. Text, type, location, timestamp, page and worker remain available. Defaults to `false`.
+
+The option is per listener. Other listeners still receive arguments unless they also omit them.
+Argument handles are not created or transferred for this subscription, but regular console listeners
+and [`method: Page.consoleMessages`] can still create them.
+
 ## event: BrowserContext.dialog
 * since: v1.34
 - argument: <[Dialog]>
